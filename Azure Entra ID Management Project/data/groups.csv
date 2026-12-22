@@ -1,0 +1,4 @@
+group_key,display_name,description,security_enabled,mail_enabled,mail_nickname
+it_operations,SG-IT-Operations,IT Operations Security Group,true,false,sgitoperations
+cloud_engineers,SG-Cloud-Engineers,Cloud Engineers Security Group,true,false,sgcloudengineers
+finance_team,SG-Finance-Team,Finance Team Security Group,true,false,sgfinanceteam

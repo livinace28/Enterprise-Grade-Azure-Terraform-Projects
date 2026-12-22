@@ -1,0 +1,4 @@
+user_key,user_principal_name,display_name,mail_nickname,given_name,surname,initial_password
+test_user_01,test_user_01@xxxxxxxxx.onmicrosoft.com,Test User 01,testuser01,Test,User01,ABCxxxxxx#111
+test_user_02,test_user_02@xxxxxxxxx.onmicrosoft.com,Test User 02,testuser02,Test,User02,ABCxxxxxx#111
+test_user_03,test_user_03@xxxxxxxxx.onmicrosoft.com,Test User 03,testuser03,Test,User03,ABCxxxxxx#111
