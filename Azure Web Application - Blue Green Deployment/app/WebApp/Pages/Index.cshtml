@@ -1,0 +1,190 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Yogesh CloudVault";
+}
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-cloud-check-fill"></i>
+            </div>
+            <div>
+                <h2>CloudVault</h2>
+                <span>Azure File Management</span>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            All Systems Operational
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <span class="eyebrow">YOGESH CLOUD PLATFORM</span>
+            <h1>Your files.<br />Your cloud.</h1>
+            <p>
+                Securely upload, manage and access your files
+                with Microsoft Azure Blob Storage.
+            </p>
+        </div>
+
+        <div class="hero-icon">
+            <i class="bi bi-cloud-arrow-up-fill"></i>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="bi bi-globe2"></i>
+            </div>
+            <div>
+                <span>Environment</span>
+                <h3>@Model.EnvironmentName</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="bi bi-box-seam"></i>
+            </div>
+            <div>
+                <span>Application Version</span>
+                <h3>1.0.0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="bi bi-database-check"></i>
+            </div>
+            <div>
+                <span>Storage Platform</span>
+                <h3>Azure Blob</h3>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="content-grid">
+
+        <div class="panel upload-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="section-label">FILE MANAGEMENT</span>
+                    <h2>Upload your files</h2>
+                    <p>Store your files securely in Azure.</p>
+                </div>
+                <div class="heading-icon">
+                    <i class="bi bi-cloud-upload"></i>
+                </div>
+            </div>
+
+            <form method="post" asp-page-handler="Upload" enctype="multipart/form-data">
+
+                <label class="upload-zone" for="UploadedFile">
+                    <div class="upload-icon">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Choose a file to upload</h3>
+                    <p>Select a file from your device.</p>
+                    <span class="browse-button">Browse Files</span>
+
+                    <input type="file" asp-for="UploadedFile" id="UploadedFile" required />
+                </label>
+
+                <button type="submit" class="upload-button">
+                    <i class="bi bi-upload"></i>
+                    Upload to Azure
+                </button>
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.Message))
+            {
+                <div class="alert-message success">
+                    <i class="bi bi-check-circle-fill"></i>
+                    @Model.Message
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert-message error">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    @Model.ErrorMessage
+                </div>
+            }
+        </div>
+
+        <div class="panel files-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="section-label">AZURE BLOB STORAGE</span>
+                    <h2>Your stored files</h2>
+                    <p>Files available in your storage container.</p>
+                </div>
+                <div class="file-count">
+                    @Model.Files.Count
+                    <span>Files</span>
+                </div>
+            </div>
+
+            <div class="storage-info">
+                <div>
+                    <i class="bi bi-database"></i>
+                    <span>Storage Account</span>
+                </div>
+                <strong>yjbwebappdatadev</strong>
+                <div class="storage-divider"></div>
+                <div>
+                    <i class="bi bi-folder2-open"></i>
+                    <span>Container</span>
+                </div>
+                <strong>app-files</strong>
+            </div>
+
+            <div class="file-list">
+                @if (Model.Files.Count > 0)
+                {
+                    @foreach (var file in Model.Files)
+                    {
+                        <div class="file-item">
+                            <div class="file-icon">
+                                <i class="bi bi-file-earmark"></i>
+                            </div>
+                            <div class="file-name">
+                                <strong>@file</strong>
+                                <span>Azure Blob Storage</span>
+                            </div>
+                            <i class="bi bi-cloud-check-fill file-cloud-icon"></i>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <i class="bi bi-folder2-open"></i>
+                        <h3>No files yet</h3>
+                        <p>Upload your first file to see it here.</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div>
+            <strong>Yogesh CloudVault</strong>
+            <span>Powered by Microsoft Azure</span>
+        </div>
+        <span>ASP.NET Core 10 · Blue-Green Deployment</span>
+    </footer>
+
+</div>
