@@ -1,0 +1,51 @@
+
+replicaCount: 2
+
+image:
+  repository: acraksplatformdev.azurecr.io/product-web
+  tag: v3
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+container:
+  port: 8080
+
+config:
+  aspnetcoreEnvironment: Production
+  aspnetcoreHttpPorts: "8080"
+  productApiBaseUrl: "http://product-api.product-api.svc.cluster.local:80/"
+  dataProtectionKeyIdentifier: "https://kvaksplatformdev.vault.azure.net/keys/product-web-data-protection"
+
+serviceAccount:
+  name: product-web
+
+workloadIdentity:
+  enabled: true
+  clientId: "21163818-d1bb-4db6-b8bd-f53005017423"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+healthCheck:
+  path: /health
+  initialDelaySeconds: 15
+  periodSeconds: 10
+
+ingress:
+  enabled: false
+  className: nginx
+  host: products.example.com
+  path: /
+  pathType: Prefix
+
+nameOverride: ""
+fullnameOverride: ""

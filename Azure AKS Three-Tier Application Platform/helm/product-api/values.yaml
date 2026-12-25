@@ -1,0 +1,42 @@
+replicaCount: 2
+
+image:
+  repository: acraksplatformdev.azurecr.io/product-api
+  tag: v2
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+container:
+  port: 8080
+
+config:
+  aspnetcoreEnvironment: Production
+  aspnetcoreHttpPorts: "8080"
+
+database:
+  existingSecret: product-api-db
+  connectionStringKey: ConnectionStrings__DefaultConnection
+
+migration:
+  enabled: true
+  backoffLimit: 3
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+healthCheck:
+  path: /health
+  initialDelaySeconds: 15
+  periodSeconds: 10
+
+nameOverride: ""
+fullnameOverride: ""
