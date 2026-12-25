@@ -1,4 +1,4 @@
-☁️ Enterprise-Grade Azure Terraform Projects
+# Enterprise-Grade Azure Terraform Projects
 Building, Securing, and Scaling Enterprise Cloud Infrastructure on Microsoft Azure.
 
 Welcome to Enterprise-Grade-Azure-Terraform-Projects — a growing collection of hands-on cloud engineering projects focused on designing, provisioning, managing, and operating enterprise-grade infrastructure on Microsoft Azure using Terraform.
