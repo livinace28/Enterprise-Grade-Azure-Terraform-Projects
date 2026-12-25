@@ -1,0 +1,15 @@
+﻿@model string
+
+@{
+    ViewData["Title"] = "Application Error";
+}
+
+<div class="empty-state">
+    <h1>Something went wrong</h1>
+
+    <p>@Model</p>
+
+    <a asp-action="Index" class="btn primary">
+        Back to Products
+    </a>
+</div>

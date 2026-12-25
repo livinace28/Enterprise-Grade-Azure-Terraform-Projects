@@ -1,0 +1,44 @@
+﻿@model ProductViewModel
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h1>Product Details</h1>
+
+<div class="details-card">
+
+    <div class="detail-row">
+        <strong>Product ID</strong>
+        <span>@Model.Id</span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Name</strong>
+        <span>@Model.Name</span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Description</strong>
+        <span>@Model.Description</span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Price</strong>
+        <span>@Model.Price.ToString("C")</span>
+    </div>
+
+    <div class="detail-row">
+        <strong>Created At (UTC)</strong>
+        <span>@Model.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm:ss")</span>
+    </div>
+
+    <div class="form-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn primary">Edit</a>
+
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn danger">Delete</a>
+
+        <a asp-action="Index" class="btn secondary">Back</a>
+    </div>
+
+</div>

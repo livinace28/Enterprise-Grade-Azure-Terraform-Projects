@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "kudNZ1CdsC0=",
+  "success": true,
+  "projectFilePath": "E:\\Enterprise Terraform Projects\\Azure AKS Three-Tier Application Platform\\app\\ProductWeb\\ProductWeb.csproj",
+  "expectedPackageFiles": [
+    "D:\\NugetPackages\\azure.core\\1.63.0\\azure.core.1.63.0.nupkg.sha512",
+    "D:\\NugetPackages\\azure.extensions.aspnetcore.dataprotection.keys\\1.6.5\\azure.extensions.aspnetcore.dataprotection.keys.1.6.5.nupkg.sha512",
+    "D:\\NugetPackages\\azure.identity\\1.21.0\\azure.identity.1.21.0.nupkg.sha512",
+    "D:\\NugetPackages\\azure.security.keyvault.keys\\4.10.0\\azure.security.keyvault.keys.4.10.0.nupkg.sha512",
+    "D:\\NugetPackages\\microsoft.bcl.asyncinterfaces\\10.0.10\\microsoft.bcl.asyncinterfaces.10.0.10.nupkg.sha512",
+    "D:\\NugetPackages\\microsoft.identity.client\\4.90.0\\microsoft.identity.client.4.90.0.nupkg.sha512",
+    "D:\\NugetPackages\\microsoft.identity.client.extensions.msal\\4.90.0\\microsoft.identity.client.extensions.msal.4.90.0.nupkg.sha512",
+    "D:\\NugetPackages\\microsoft.identitymodel.abstractions\\8.14.0\\microsoft.identitymodel.abstractions.8.14.0.nupkg.sha512",
+    "D:\\NugetPackages\\system.clientmodel\\1.16.0\\system.clientmodel.1.16.0.nupkg.sha512",
+    "D:\\NugetPackages\\system.memory.data\\10.0.10\\system.memory.data.10.0.10.nupkg.sha512",
+    "D:\\NugetPackages\\system.security.cryptography.protecteddata\\4.5.0\\system.security.cryptography.protecteddata.4.5.0.nupkg.sha512"
+  ],
+  "logs": []
+}

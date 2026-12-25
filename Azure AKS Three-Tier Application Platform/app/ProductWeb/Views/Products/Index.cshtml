@@ -1,0 +1,63 @@
+﻿@model IEnumerable<ProductViewModel>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Products</h1>
+        <p>Manage your product inventory.</p>
+    </div>
+
+    <a class="btn primary" asp-action="Create">
+        + Add Product
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h2>No products found</h2>
+        <p>Start by adding your first product.</p>
+
+        <a class="btn primary" asp-action="Create">
+            Add Product
+        </a>
+    </div>
+}
+else
+{
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr>
+                        <td>@product.Id</td>
+                        <td>@product.Name</td>
+                        <td>@product.Description</td>
+                        <td>@product.Price.ToString("C")</td>
+                        <td class="actions">
+                            <a asp-action="Details" asp-route-id="@product.Id">Details</a>
+
+                            <a asp-action="Edit" asp-route-id="@product.Id">Edit</a>
+
+                            <a class="danger-link" asp-action="Delete" asp-route-id="@product.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

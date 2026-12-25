@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Product Management</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <a class="brand" asp-controller="Products" asp-action="Index">
+                Product Management
+            </a>
+
+            <nav>
+                <a asp-controller="Products" asp-action="Index">Products</a>
+                <a asp-controller="Products" asp-action="Create">Add Product</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            Product Management Application | ASP.NET Core MVC
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>
