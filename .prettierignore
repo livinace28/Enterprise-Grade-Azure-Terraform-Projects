@@ -1,7 +1,0 @@
-# Ignore Helm templates containing Go template syntax
-helm/**/templates/**
-helm/**/*.tpl
-
-# Ignore generated Helm output
-helm/**/charts/
-helm/**/tmp/
